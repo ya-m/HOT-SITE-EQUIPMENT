@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>לוח מחוונים - ניהול איסוף ציוד</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans+Hebrew:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans Hebrew", "sans-serif"],
+                        "body": ["Manrope", "Noto Sans Hebrew", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for better look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Chart Styles */
+        .conic-chart {
+            background: conic-gradient(
+                #137fec 0% 65%, 
+                #fbbf24 65% 85%, 
+                #10b981 85% 100%
+            );
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] font-display min-h-screen flex overflow-hidden">
+<!-- Sidebar Navigation (Right Side in RTL) -->
+<aside class="w-72 bg-white dark:bg-[#1a2632] border-l border-[#e5e7eb] flex-col hidden lg:flex h-screen shrink-0 z-20 transition-all">
+<div class="h-16 flex items-center gap-3 px-6 border-b border-[#f0f2f4]">
+<div class="bg-primary/10 text-primary p-2 rounded-lg">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<h1 class="text-[#111418] dark:text-white text-lg font-bold leading-normal">לוגיסטיקה פלוס</h1>
+</div>
+<div class="flex-1 overflow-y-auto py-4 px-3 flex flex-col gap-2">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-bold">לוח מחוונים</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588] dark:text-gray-400 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#111418] dark:group-hover:text-white">list_alt</span>
+<span class="text-sm font-medium group-hover:text-[#111418] dark:group-hover:text-white">הזמנות איסוף</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588] dark:text-gray-400 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#111418] dark:group-hover:text-white">inventory_2</span>
+<span class="text-sm font-medium group-hover:text-[#111418] dark:group-hover:text-white">ניהול מלאי</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588] dark:text-gray-400 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#111418] dark:group-hover:text-white">bar_chart</span>
+<span class="text-sm font-medium group-hover:text-[#111418] dark:group-hover:text-white">דוחות וניתוחים</span>
+</a>
+<div class="my-2 border-t border-gray-100 dark:border-gray-800"></div>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588] dark:text-gray-400 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#111418] dark:group-hover:text-white">settings</span>
+<span class="text-sm font-medium group-hover:text-[#111418] dark:group-hover:text-white">הגדרות מערכת</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-[#637588] dark:text-gray-400 transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-[#111418] dark:group-hover:text-white">group</span>
+<span class="text-sm font-medium group-hover:text-[#111418] dark:group-hover:text-white">ניהול נהגים</span>
+</a>
+</div>
+<div class="p-4 border-t border-[#f0f2f4]">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-gray-50 dark:bg-gray-800/50">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture showing a smiling professional man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNQq5-SeubWItVV49p1MdBMseFq4rqLCaXRyha03uiyS5JHSs_HiZzhnQ6ol4pq7cwpSgrJBriamAQLzsPPdeJ5E_Q5waXoSru0ZHTovc6fZfUAHM6QlGI3H0ljOTnxvpYBPuAL3ilFEjKI57kUQnRL5dXfwoATPltUfDhMeky5d8LJD4isz9LLFuPNHmwftvkruEZVzob8LF1GSC1CEQJL2GBKh2eeGcCdjulaychSR89k_Rds1oeVEvhQ6f2u9Js74yBsMfOWsc");'></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-[#111418] dark:text-white text-sm font-bold truncate">דניאל לוי</p>
+<p class="text-[#637588] text-xs truncate">מנהל תפעול</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+<!-- Top Header -->
+<header class="h-16 bg-white dark:bg-[#1a2632] border-b border-[#f0f2f4] flex items-center justify-between px-6 shrink-0 z-10">
+<div class="flex items-center gap-4 lg:hidden">
+<button class="text-[#111418] dark:text-white p-1">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold">לוגיסטיקה פלוס</h2>
+</div>
+<!-- Breadcrumbs / Title for Desktop -->
+<div class="hidden lg:flex items-center gap-2 text-[#637588] text-sm">
+<span>ראשי</span>
+<span class="material-symbols-outlined text-xs">chevron_left</span>
+<span class="text-[#111418] dark:text-white font-medium">לוח מחוונים ראשי</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search (Compact) -->
+<div class="hidden md:flex items-center bg-[#f0f2f4] dark:bg-gray-800 rounded-lg px-3 py-2 w-64">
+<span class="material-symbols-outlined text-[#637588] text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full text-[#111418] dark:text-white placeholder-[#9ca3af]" placeholder="חיפוש מהיר..." type="text"/>
+</div>
+<button class="relative p-2 text-[#637588] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-[#1a2632]"></span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-4 md:p-8">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<!-- Page Heading & Date -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-[#111418] dark:text-white text-3xl font-black tracking-tight mb-2">לוח מחוונים ראשי</h1>
+<p class="text-[#637588] dark:text-gray-400">סקירה יומית של סטטוס האיסופים והעלויות ליום שלישי, 24 באוקטובר</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#1a2632] border border-[#dbe0e6] dark:border-gray-700 rounded-lg text-[#111418] dark:text-white font-medium shadow-sm hover:bg-gray-50 transition-all text-sm">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span>סינון תאריכים</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-[#1a2632] border border-[#dbe0e6] dark:border-gray-700 rounded-lg text-[#111418] dark:text-white font-medium shadow-sm hover:bg-gray-50 transition-all text-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>ייצוא</span>
+</button>
+</div>
+</div>
+<!-- KPI Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Stat 1 -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-6xl text-orange-500">pending_actions</span>
+</div>
+<p class="text-[#637588] dark:text-gray-400 font-medium z-10">איסופים ממתינים</p>
+<div class="flex items-end gap-2 z-10">
+<span class="text-[#111418] dark:text-white text-3xl font-bold">12</span>
+<span class="text-red-500 text-sm font-medium bg-red-50 px-1.5 py-0.5 rounded mb-1 flex items-center">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span> 2
+                            </span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-6xl text-green-500">check_circle</span>
+</div>
+<p class="text-[#637588] dark:text-gray-400 font-medium z-10">הושלמו היום</p>
+<div class="flex items-end gap-2 z-10">
+<span class="text-[#111418] dark:text-white text-3xl font-bold">45</span>
+<span class="text-green-500 text-sm font-medium bg-green-50 px-1.5 py-0.5 rounded mb-1 flex items-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 15%
+                            </span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-6xl text-blue-500">payments</span>
+</div>
+<p class="text-[#637588] dark:text-gray-400 font-medium z-10">עלות חודשית</p>
+<div class="flex items-end gap-2 z-10">
+<span class="text-[#111418] dark:text-white text-3xl font-bold">₪12,450</span>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="bg-white dark:bg-[#1a2632] p-5 rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-6xl text-purple-500">directions_car</span>
+</div>
+<p class="text-[#637588] dark:text-gray-400 font-medium z-10">נהגים פעילים</p>
+<div class="flex items-end gap-2 z-10">
+<span class="text-[#111418] dark:text-white text-3xl font-bold">8</span>
+<span class="text-[#637588] text-sm mb-1">מתוך 10</span>
+</div>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column (Table) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Recent Activity Table -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm overflow-hidden flex flex-col">
+<div class="p-5 border-b border-[#f0f2f4] dark:border-gray-700 flex justify-between items-center">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold">פעילות אחרונה</h3>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">הצג הכל</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-right">
+<thead class="bg-[#f8fafc] dark:bg-gray-800/50 text-[#637588] dark:text-gray-400 font-medium">
+<tr>
+<th class="px-5 py-3 whitespace-nowrap">מזהה הזמנה</th>
+<th class="px-5 py-3 whitespace-nowrap">סטטוס</th>
+<th class="px-5 py-3 whitespace-nowrap">לקוח/כתובת</th>
+<th class="px-5 py-3 whitespace-nowrap">נהג מבצע</th>
+<th class="px-5 py-3 whitespace-nowrap">תאריך</th>
+<th class="px-5 py-3 whitespace-nowrap"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<td class="px-5 py-4 font-medium text-[#111418] dark:text-white">#1024</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
+<span class="size-1.5 rounded-full bg-blue-500"></span>
+                                                    בטיפול
+                                                </span>
+</td>
+<td class="px-5 py-4">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-medium">אלקטרה בע"מ</span>
+<span class="text-[#637588] text-xs">רח' המסגר 18, תל אביב</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#111418] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 bg-cover bg-center" data-alt="Driver portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAe-uMXNBWepDjfQeaA7_q8yzWUW-T7pq6XwzRuclS_7SsmbDmgvVpajn6N5QRN-EWif9My0FzTcNVdMIqXjltHD7FSF4i0bAkp91QX0mPR9nGeyBnGQX35FdxPkQnrMf0udfwU6jls4aqQ05v_v8qKWN4STMUJNJM6NfvIUhFPaWi8HlKdVpa12A2MHWr5RbfKEfMfFMCtLWThK_QuU707MzDwJwWn104IFYt6pqd1miWqx_Qym__wKz3DUUXSWIXK3Vb4zm6PXk");'></div>
+<span>יוסי כהן</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#637588]">24/10/2023</td>
+<td class="px-5 py-4 text-center">
+<button class="text-[#94a3b8] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<td class="px-5 py-4 font-medium text-[#111418] dark:text-white">#1023</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-700 border border-orange-100">
+<span class="size-1.5 rounded-full bg-orange-500"></span>
+                                                    ממתין
+                                                </span>
+</td>
+<td class="px-5 py-4">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-medium">אינטל חיפה</span>
+<span class="text-[#637588] text-xs">פארק מת"ם, חיפה</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#637588] italic">-- טרם שובץ --</td>
+<td class="px-5 py-4 text-[#637588]">24/10/2023</td>
+<td class="px-5 py-4 text-center">
+<button class="text-[#94a3b8] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<td class="px-5 py-4 font-medium text-[#111418] dark:text-white">#1022</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-100">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                                    הושלם
+                                                </span>
+</td>
+<td class="px-5 py-4">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-medium">בנק הפועלים</span>
+<span class="text-[#637588] text-xs">שד' רוטשילד 50, תל אביב</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#111418] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 bg-cover bg-center" data-alt="Driver portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFdsk0yHUAbBdZLWtB2U19ydtidWGIeTcAUciL3Hh-a0_Mtx7Ae1zgkk-SiTpaVAOEXBovtlwi2LcT67NofIn1BE9YakcDsw64zQ-hAfR8zjk7ctnGiEweW2uqUxMrcQQgWdm05w5JrtjeSITN-j9S_USnKot2Rmj8hT_6D6tZ2Jd_O2_-3Hqj7KqwANoKIyBz61TkXWqP9jcAbRhK9pGz2AfbE9Mq-oAINlZmznYjMAXUjj3Bqq-9oD75GSXSYxncBARyy4o559M");'></div>
+<span>רועי לוי</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#637588]">23/10/2023</td>
+<td class="px-5 py-4 text-center">
+<button class="text-[#94a3b8] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<td class="px-5 py-4 font-medium text-[#111418] dark:text-white">#1021</td>
+<td class="px-5 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-100">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                                    הושלם
+                                                </span>
+</td>
+<td class="px-5 py-4">
+<div class="flex flex-col">
+<span class="text-[#111418] dark:text-white font-medium">סופר-פארם</span>
+<span class="text-[#637588] text-xs">א.ת. הרצליה</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#111418] dark:text-white">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 bg-cover bg-center" data-alt="Driver portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD77zLugiUlrBXcnpBQnUZ_Mg2_wIsknHiFbzQkkstnVTNBdv-T4GQ5-EomPkTx2YBmoRtuLgb6lpL3yIkGmS6FaFM20axd9xLEXHBKMbGLTWia-babk9ugDUFeBWC7ADDkMbz0dob07pPxe7YFBUnf-85k5ae7YKfg4gElgWkmAFWBvdCF4hWWJd3YXMpn4v6Hp22xnQpH8tYCufgnSoU4VZluzaJEES4C2k6HwrcSxXSZNAzpr_r1Fh8fh0kpkWaTvttCKaJ1t48");'></div>
+<span>דוד מזרחי</span>
+</div>
+</td>
+<td class="px-5 py-4 text-[#637588]">23/10/2023</td>
+<td class="px-5 py-4 text-center">
+<button class="text-[#94a3b8] hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Map Overview Section -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm p-5">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold mb-4">מפת איסופים בזמן אמת</h3>
+<div class="w-full h-64 rounded-lg bg-gray-100 dark:bg-gray-800 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Map showing Tel Aviv area with pins for pickup locations" data-location="Tel Aviv" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCV1XDFCTmY12gIbSc2cwVyc-E_5B0undz5lLDNBu_UKv9x9CZUzHAglRt4I7LEXDyOwM6v72Xe_9dwXUqyTTeeJwPvQhTT7QPg2ovyUtY7vsSkjGdgVofMQCU4784EEHBdBdskS263uOJ7ZtpFYUCXgtHOvwmxmYa-xLaRQBPsXVpHExite8Cj-NSuxKrrBZwOH9v-127pNboviTSGDzQGuQO7SbMW-knedLyNHP6TnB4tlo5naokilLj4IQ4m9kZb_zl2vu3tj-s");'></div>
+<!-- Fake Map Pins -->
+<div class="absolute top-1/3 right-1/4 size-3 bg-red-500 rounded-full border-2 border-white shadow-md animate-pulse"></div>
+<div class="absolute bottom-1/3 left-1/3 size-3 bg-blue-500 rounded-full border-2 border-white shadow-md"></div>
+<div class="absolute top-1/2 left-1/2 size-3 bg-blue-500 rounded-full border-2 border-white shadow-md"></div>
+<div class="absolute bottom-4 right-4 bg-white/90 dark:bg-black/80 backdrop-blur px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">
+<span class="text-blue-600">●</span> 8 פעילים
+                                    <span class="mx-1 text-gray-300">|</span>
+<span class="text-red-500">●</span> 2 תקלות
+                                </div>
+</div>
+</div>
+</div>
+<!-- Right Column (Actions & Charts) -->
+<div class="flex flex-col gap-6">
+<!-- Quick Actions Card -->
+<div class="bg-gradient-to-br from-primary to-blue-600 rounded-xl shadow-lg p-6 text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-9xl">add_circle</span>
+</div>
+<h3 class="text-xl font-bold mb-1 relative z-10">פעולות מהירות</h3>
+<p class="text-blue-100 text-sm mb-6 relative z-10">נהל את מערך האיסוף ביעילות</p>
+<div class="flex flex-col gap-3 relative z-10">
+<button class="w-full bg-white text-primary hover:bg-gray-50 font-bold py-3 px-4 rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined">add</span>
+                                    הזמנת איסוף חדשה
+                                </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="w-full bg-blue-700/50 hover:bg-blue-700 border border-blue-400/30 text-white font-medium py-2.5 px-3 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span class="text-xs">הוסף נהג</span>
+</button>
+<button class="w-full bg-blue-700/50 hover:bg-blue-700 border border-blue-400/30 text-white font-medium py-2.5 px-3 rounded-lg flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-xs">דוח יומי</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Status Distribution Chart -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm p-5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold">התפלגות סטטוסים</h3>
+<button class="text-[#94a3b8] hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="flex flex-col items-center justify-center relative py-4">
+<!-- CSS Conic Gradient Chart -->
+<div class="size-48 rounded-full conic-chart relative flex items-center justify-center shadow-inner">
+<div class="size-32 bg-white dark:bg-[#1a2632] rounded-full flex flex-col items-center justify-center shadow-sm">
+<span class="text-3xl font-bold text-[#111418] dark:text-white">65</span>
+<span class="text-xs text-[#637588]">סה"כ הזמנות</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 mt-6">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-[#137fec]"></span>
+<span class="text-[#637588] dark:text-gray-300">בטיפול (65%)</span>
+</div>
+<span class="font-bold text-[#111418] dark:text-white">42</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-[#10b981]"></span>
+<span class="text-[#637588] dark:text-gray-300">הושלם (15%)</span>
+</div>
+<span class="font-bold text-[#111418] dark:text-white">10</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-[#fbbf24]"></span>
+<span class="text-[#637588] dark:text-gray-300">ממתין (20%)</span>
+</div>
+<span class="font-bold text-[#111418] dark:text-white">13</span>
+</div>
+</div>
+</div>
+<!-- Drivers Availability Mini-List -->
+<div class="bg-white dark:bg-[#1a2632] rounded-xl border border-[#e5e7eb] dark:border-gray-700 shadow-sm p-5 flex-1">
+<h3 class="text-[#111418] dark:text-white text-base font-bold mb-4">נהגים זמינים (3)</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-gray-200 bg-cover bg-center relative" data-alt="Driver portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB6nzxA1NiUNvbwqQ54zMrwwN5vx5Giaey0bkYqB9JeNch2uNsZnVT_DPG8L3dtRV1GkzH9T7ZMsbCFodH3HmHC-b1b2RQD4FG9siEYH_7GGiZ43KhBx2A_m0YRhZE0F3TAcqG-koCLdxWEy1tM8flMj5accL3-WR8bfuwTseeVDscpCtvg3gOrHiJm06FIT97nsW-Bi6mQF9KpAZJQGnp6D5NFEeu8XKiCn5-Hp1hjt-G9EI9jdGgSVo8NO1LidyUIYjTme2RAJTY");'>
+<span class="absolute bottom-0 right-0 size-2.5 bg-green-500 border border-white rounded-full"></span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-[#111418] dark:text-white">אבי כהן</p>
+<p class="text-xs text-[#637588]">משאית קלה • תל אביב</p>
+</div>
+<button class="p-1.5 rounded-full hover:bg-gray-100 text-primary">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-gray-200 bg-cover bg-center relative" data-alt="Driver portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAPRWkQOwInYSPBor4H6pqaZXjPRYI0W1DaoBx-o5rajkrbrNdZI6N9Fm95GAPob39km7R8jbZRW0-1CN1eZx6tkQmKQCQ0ZgFt8XDpEyg6Ii5FLDMPiMLzIKBRKTPx66yTc-k0nLcwh8tjlMkVgYt87oghX4SNIAjQVtXGtxT-aUyJcScP_tKtof2ieDWu13U6dRnQJjQFaAQ3g6fsffpNQZdIiiQOpiR1Zkehj_FxDhkxMO2vqPT5FeVkXVyWH0g8fqi0RS7kRc");'>
+<span class="absolute bottom-0 right-0 size-2.5 bg-green-500 border border-white rounded-full"></span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-[#111418] dark:text-white">שרה לוי</p>
+<p class="text-xs text-[#637588]">מסחרית • רמת גן</p>
+</div>
+<button class="p-1.5 rounded-full hover:bg-gray-100 text-primary">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

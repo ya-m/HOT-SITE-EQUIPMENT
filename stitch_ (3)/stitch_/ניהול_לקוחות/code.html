@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Management - Equipment Collection System</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better look in desktop apps */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        
+        /* Material Icons sizing adjustment */
+        .material-symbols-outlined {
+            font-size: 24px;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen flex flex-row">
+<!-- Sidebar -->
+<aside class="w-72 h-full flex flex-col bg-white dark:bg-[#1A2633] border-l border-slate-200 dark:border-slate-800 shrink-0 z-20">
+<!-- Sidebar Header -->
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-primary/10 flex items-center justify-center rounded-xl size-12 shrink-0">
+<div class="bg-gradient-to-br from-primary to-blue-600 w-full h-full rounded-xl flex items-center justify-center text-white" data-alt="System Logo abstract shape">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight truncate">מערכת איסוף</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium leading-normal truncate">ניהול ציוד ולוגיסטיקה</p>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">דאשבורד</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/10 text-primary dark:text-white dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined icon-filled">group</span>
+<span class="text-sm font-bold">ניהול לקוחות</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">local_shipping</span>
+<span class="text-sm font-medium">איסופים</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">inventory</span>
+<span class="text-sm font-medium">מלאי</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium">הגדרות מערכת</span>
+</a>
+</nav>
+<!-- User Profile -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2 py-2 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<div class="size-10 rounded-full bg-cover bg-center bg-no-repeat border border-slate-200 dark:border-slate-700" data-alt="User profile picture of a man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNxOkjRidi6YGAEMz4KS-l0-94dyUyNNROxljgZUBvbCF6_7Xs-Z4PrEJt8YjWF_ayhwa_i8zVv97fLz0KKchh7ommKMABilZkX1IZulkj0gr3ESplW90RaNYkBVppP6eWpF7ntayw8_4jxJATnI_KTxZ_dlEgVTDwZYQrAlrJV3KaNhAaWvGMXom2E09chm1f78v0a8g2A_3zMnbrj6F2z1kXbSa153n7Nip5Mtr3GqEIa5MUu_b5dipsd1GEmhreAe1M3FkOPUM");'></div>
+<div class="flex flex-col min-w-0">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">ישראל ישראלי</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">מנהל תפעול</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Top Bar / Header -->
+<header class="bg-white dark:bg-[#1A2633] border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+<div class="w-full max-w-[1400px] mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">ניהול לקוחות</h1>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">צפייה, עריכה וניהול של מאגר הלקוחות לאיסוף ציוד</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white text-sm font-bold py-2.5 px-5 rounded-lg transition-all shadow-sm shadow-blue-500/20 active:scale-95">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+<span>הוסף לקוח חדש</span>
+</button>
+</div>
+</header>
+<!-- Content Body -->
+<div class="flex-1 overflow-y-auto p-6">
+<div class="w-full max-w-[1400px] mx-auto flex flex-col gap-6">
+<!-- Filters Section -->
+<div class="bg-white dark:bg-[#1A2633] rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+<div class="flex flex-wrap items-end gap-5">
+<label class="flex flex-col flex-1 min-w-[240px]">
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">חיפוש חופשי</span>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" style="font-size: 20px;">search</span>
+<input class="w-full h-11 pr-10 pl-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm font-medium" placeholder="חפש לפי שם לקוח, טלפון או ח.פ" type="text"/>
+</div>
+</label>
+<label class="flex flex-col w-full sm:w-1/4 min-w-[200px]">
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">סינון לפי עיר</span>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" style="font-size: 20px;">location_city</span>
+<select class="w-full h-11 pr-10 pl-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm font-medium appearance-none cursor-pointer">
+<option disabled="" selected="" value="">כל הערים</option>
+<option value="tlv">תל אביב</option>
+<option value="jer">ירושלים</option>
+<option value="hai">חיפה</option>
+<option value="rishon">ראשון לציון</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" style="font-size: 20px;">expand_more</span>
+</div>
+</label>
+<label class="flex flex-col w-full sm:w-1/5 min-w-[160px]">
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">סטטוס פעילות</span>
+<div class="relative">
+<select class="w-full h-11 pr-4 pl-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm font-medium appearance-none cursor-pointer">
+<option value="all">הכל</option>
+<option value="active">פעיל</option>
+<option value="inactive">לא פעיל</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" style="font-size: 20px;">expand_more</span>
+</div>
+</label>
+<button class="h-11 px-5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            נקה מסננים
+                        </button>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-white dark:bg-[#1A2633] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-right min-w-[800px]">
+<thead class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">שם לקוח</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">איש קשר</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">טלפון</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">אימייל</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">כתובת</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center">פעולות</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs ml-3">
+                                                א
+                                            </div>
+<div>
+<div class="text-sm font-bold text-slate-900 dark:text-white">חברת אלפא בע״מ</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">ח.פ 512345678</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">יוסי כהן</div>
+<div class="text-xs text-slate-400 dark:text-slate-500">מנהל רכש</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300" dir="ltr">050-1234567</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-primary hover:underline cursor-pointer">yossi@alpha.co.il</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">רחוב הברזל 12, תל אביב</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="ערוך">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="צפה בפרטים">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-xs ml-3">
+                                                ב
+                                            </div>
+<div>
+<div class="text-sm font-bold text-slate-900 dark:text-white">בטא פתרונות תוכנה</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">ח.פ 519876543</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">דנה לוי</div>
+<div class="text-xs text-slate-400 dark:text-slate-500">סמנכ״ל תפעול</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300" dir="ltr">052-9876543</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-primary hover:underline cursor-pointer">dana@beta.com</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">פארק המדע, רחובות</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="ערוך">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="צפה בפרטים">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs ml-3">
+                                                ג
+                                            </div>
+<div>
+<div class="text-sm font-bold text-slate-900 dark:text-white">גאמה טכנולוגיות</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">ח.פ 511122334</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">רון שחר</div>
+<div class="text-xs text-slate-400 dark:text-slate-500">מנהל לוגיסטיקה</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300" dir="ltr">054-1122334</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-primary hover:underline cursor-pointer">ron@gamma.tech</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">מתם, חיפה</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="ערוך">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="צפה בפרטים">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-xs ml-3">
+                                                ד
+                                            </div>
+<div>
+<div class="text-sm font-bold text-slate-900 dark:text-white">דלתא לוגיסטיקה</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">ח.פ 515566778</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">מיכל יוסף</div>
+<div class="text-xs text-slate-400 dark:text-slate-500">מזכירה ראשית</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300" dir="ltr">053-5566778</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-primary hover:underline cursor-pointer">michal@delta.log</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">אזור תעשייה חולון</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="ערוך">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="צפה בפרטים">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold text-xs ml-3">
+                                                א
+                                            </div>
+<div>
+<div class="text-sm font-bold text-slate-900 dark:text-white">אומגה פרוייקטים</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">ח.פ 519988776</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">דוד מזרחי</div>
+<div class="text-xs text-slate-400 dark:text-slate-500">מנכ״ל</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300" dir="ltr">050-9988776</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-primary hover:underline cursor-pointer">david@omega.pro</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 dark:text-slate-300">רחוב יפו 40, ירושלים</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="ערוך">
+<span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors" title="צפה בפרטים">
+<span class="material-symbols-outlined" style="font-size: 18px;">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/30">
+<div class="text-sm text-slate-500 dark:text-slate-400">
+                            מציג <span class="font-bold text-slate-900 dark:text-white">1</span> עד <span class="font-bold text-slate-900 dark:text-white">5</span> מתוך <span class="font-bold text-slate-900 dark:text-white">124</span> תוצאות
+                        </div>
+<div class="flex items-center gap-2" dir="ltr">
+<button class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary text-white text-sm font-bold shadow-sm shadow-primary/30">1</button>
+<button class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">2</button>
+<button class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">3</button>
+<span class="text-slate-400">...</span>
+<button class="size-8 flex items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium transition-colors">25</button>
+<button class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>העלאת קובצי אקסל - מערכת ניהול איסוף</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Noto+Sans+Hebrew:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans Hebrew", "sans-serif"],
+                        "body": ["Manrope", "Noto Sans Hebrew", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] dark:border-b-gray-800 bg-white dark:bg-[#1A2633] px-10 py-3">
+<div class="flex items-center gap-4 text-[#111418] dark:text-white">
+<div class="size-8 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">dataset</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">מערכת ניהול איסוף</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">ראשי</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">איסופים</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">לקוחות</a>
+<a class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">ציוד</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">ייבוא נתונים</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full size-10 bg-gray-100 dark:bg-gray-700 text-[#111418] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white dark:border-gray-700 shadow-sm" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByUAcLV0904yc-pNgeMDpPbGBnTpPlQJJilr9LQVPVuvMk2u-eA3a8SgRy-lPwrPGlnUCnimI04Uv3gy-kfYDliGT17CaDbs0j7-n4sFWrxt0-qcUspYvt7onNOgkZOQ0Z8p9gbJGpFmcvmJS84VODbAD7ou7Epm6MZe7soFP79BfXuxvhGgbGPp0JWjk8u-t2wcPSgaphTmQJsIkAXvFFxQn_hVHf24dHwlrE_YakUbG50yhAZmuPiQg8kp1swtDRri5X0MMxCR8");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 gap-8">
+<!-- Page Heading -->
+<div class="flex flex-col gap-2">
+<h1 class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">העלאת קובצי אקסל</h1>
+<p class="text-[#617589] dark:text-gray-400 text-base font-normal leading-normal max-w-2xl">
+                            טען את נתוני הציוד, הלקוחות והאיסופים למערכת באמצעות קובץ אקסל. המערכת תבצע בדיקת תקינות אוטומטית לנתונים לפני שמירתם.
+                        </p>
+</div>
+<!-- Upload Area Card -->
+<div class="flex flex-col rounded-xl border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-[#1A2633] shadow-sm">
+<!-- Dropzone -->
+<div class="p-8">
+<div class="group relative flex flex-col items-center justify-center gap-6 rounded-xl border-2 border-dashed border-[#dbe0e6] dark:border-gray-600 bg-background-light dark:bg-gray-800/50 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 px-6 py-16 cursor-pointer">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-2 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl">cloud_upload</span>
+</div>
+<div class="flex max-w-[480px] flex-col items-center gap-2 text-center">
+<p class="text-[#111418] dark:text-white text-xl font-bold leading-tight">גרור קובץ לכאן</p>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-normal">תומך בקבצי .xlsx, .csv עד גודל 10MB</p>
+</div>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold shadow-md hover:bg-primary/90 transition-colors">
+<span class="truncate">בחר קובץ מהמחשב</span>
+</button>
+</div>
+<!-- Template Link -->
+<div class="mt-4 flex justify-center">
+<a class="inline-flex items-center gap-2 text-sm text-[#617589] dark:text-gray-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">description</span>
+<span class="underline">רוצה לוודא שהקובץ תקין? הורד תבנית לדוגמה</span>
+</a>
+</div>
+</div>
+<!-- Status & History Section -->
+<div class="border-t border-[#f0f2f4] dark:border-gray-700 p-6 bg-gray-50 dark:bg-[#131C26] rounded-b-xl">
+<h3 class="text-[#111418] dark:text-white text-base font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">history</span>
+                                סטטוס העלאות אחרונות
+                            </h3>
+<div class="flex flex-col gap-3">
+<!-- Item 1: Uploading -->
+<div class="flex flex-col gap-3 p-4 rounded-lg bg-white dark:bg-[#1A2633] border border-[#e5e7eb] dark:border-gray-700 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-700 dark:text-green-400">
+<span class="material-symbols-outlined">table_view</span>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-sm font-bold">Equipment_May_2024.xlsx</p>
+<p class="text-[#617589] dark:text-gray-400 text-xs">2.4 MB • מעלה כעת...</p>
+</div>
+</div>
+<button class="text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-[#f0f2f4] dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full transition-all duration-500" style="width: 45%;"></div>
+</div>
+<div class="flex justify-between text-xs text-[#617589] dark:text-gray-400">
+<span>מעבד נתונים (שורה 450 מתוך 1000)</span>
+<span>45%</span>
+</div>
+</div>
+<!-- Item 2: Success -->
+<div class="flex items-center justify-between p-4 rounded-lg bg-white dark:bg-[#1A2633] border border-l-4 border-[#e5e7eb] border-l-green-500 dark:border-gray-700 dark:border-l-green-500 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-sm font-bold">Clients_List_Final.csv</p>
+<p class="text-green-600 dark:text-green-400 text-xs font-medium">הקובץ הועלה ועובד בהצלחה</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-gray-500 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">12:45 היום</span>
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Item 3: Error -->
+<div class="flex flex-col gap-3 p-4 rounded-lg bg-white dark:bg-[#1A2633] border border-l-4 border-[#e5e7eb] border-l-red-500 dark:border-gray-700 dark:border-l-red-500 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div>
+<p class="text-[#111418] dark:text-white text-sm font-bold">Inventory_Update_v2.xlsx</p>
+<p class="text-red-600 dark:text-red-400 text-xs font-medium">נמצאו שגיאות בקובץ</p>
+</div>
+</div>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<!-- Error Details Box -->
+<div class="bg-red-50 dark:bg-red-900/10 p-3 rounded text-xs text-red-700 dark:text-red-300 flex flex-col gap-1">
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-sm mt-0.5">warning</span>
+<span>שורה 14: שדה "מק"ט" חסר או לא תקין.</span>
+</div>
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-sm mt-0.5">warning</span>
+<span>שורה 22: תאריך איסוף בפורמט שגוי.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
